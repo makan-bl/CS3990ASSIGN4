@@ -1,0 +1,603 @@
+/* =====================================================
+   RESET
+===================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f0f0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 60px;
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+.header {
+    background: linear-gradient(135deg, #8B3A8B 0%, #6A2C6A 100%);
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+.header h1 {
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+/* =====================================================
+   MAIN 3-COLUMN GRID
+===================================================== */
+.main-container {
+    display: grid;
+    grid-template-columns: 350px 1fr 350px;
+    gap: 15px;
+    padding: 15px;
+    flex: 1;
+    max-width: 1800px;
+    margin: 0 auto;
+    width: 100%;
+    align-items: start;
+}
+
+/* =====================================================
+   LEFT SIDEBAR
+===================================================== */
+.left-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.fact-box {
+    background: linear-gradient(135deg, #9B4A9B 0%, #7A357A 100%);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: background 0.25s ease;
+}
+.fact-box:hover {
+    background: linear-gradient(135deg, #6A2C6A 0%, #4E1E4E 100%);
+}
+
+/* =====================================================
+   CENTER CONTENT
+===================================================== */
+.center-content {
+    background: white;
+    border-radius: 5px;
+    overflow: visible;    /* must be visible so dropdown escapes */
+}
+
+/* =====================================================
+   TAB CONTAINER
+   Flexbox column; tab-buttons floated to top via order:-1
+===================================================== */
+.tab-container {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* =====================================================
+   TAB BUTTONS BAR
+===================================================== */
+.tab-buttons {
+    display: flex;
+    gap: 8px;
+    padding: 12px 15px;
+    background: white;
+    order: -1;            /* visually first even though last in DOM */
+    position: relative;
+    z-index: 100;
+    overflow: visible;    /* allow dropdown to escape */
+}
+
+/* =====================================================
+   INDIVIDUAL TAB BUTTON
+   - SKEWED by default  (parallelogram shape)
+   - Straight on hover
+===================================================== */
+.tab-btn {
+    display: block;
+    padding: 9px 18px;
+    background: linear-gradient(180deg, #9B4A9B 0%, #7A357A 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+
+    /* ★ Default: skewed */
+    transform: skewX(-12deg);
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Counter-skew text so it reads horizontally */
+.btn-label {
+    display: inline-block;
+    transform: skewX(12deg);
+    transition: transform 0.2s ease;
+}
+
+/* ★ Hover: go straight */
+.tab-btn:hover {
+    transform: skewX(0deg);
+    background: linear-gradient(180deg, #B55AB5 0%, #9B4A9B 100%);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+}
+.tab-btn:hover .btn-label {
+    transform: skewX(0deg);
+}
+
+/* =====================================================
+   ACTIVE TAB HIGHLIGHTING
+   Works because panels come BEFORE .tab-buttons in DOM
+===================================================== */
+#Home:target       ~ .tab-buttons a[href="#Home"],
+#Provinces:target  ~ .tab-buttons a[href="#Provinces"],
+#myAlberta:target  ~ .tab-buttons .tab-btn-inner,
+#holidays:target   ~ .tab-buttons .tab-btn-inner,
+#parks:target      ~ .tab-buttons .tab-btn-inner {
+    background: linear-gradient(180deg, #6A2C6A 0%, #5A1C5A 100%);
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.35);
+}
+
+/* =====================================================
+   MY ALBERTA WRAPPER + DROPDOWN
+   
+   The wrapper (.tab-wrapper) is NOT skewed.
+   Only the inner .tab-btn-inner gets skewed.
+   The dropdown hangs off the wrapper so it stays straight.
+===================================================== */
+.tab-wrapper {
+    position: relative;
+}
+
+/* The clickable button inside the wrapper */
+.tab-btn-inner {
+    width: 100%;
+    flex: unset;    /* override .tab-btn flex:1 since wrapper handles that */
+}
+
+/* DROPDOWN — straight because it's child of unskewed .tab-wrapper */
+.dropdown-menu {
+    position: absolute;
+    top: 100%;          /* directly below the button */
+    left: 0;
+    right: 0;
+    background: linear-gradient(180deg, #6A2C6A 0%, #5A1C5A 100%);
+    border-radius: 0 0 15px 15px;
+    z-index: 99999;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+    overflow: hidden;
+
+    /* Hidden state */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+    pointer-events: none;
+}
+
+/* Show dropdown on hover over the wrapper */
+.tab-wrapper:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.dropdown-item {
+    display: block;
+    padding: 12px 18px;
+    color: white;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    text-align: center;
+    transition: background 0.2s ease;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+.dropdown-item:last-child {
+    border-bottom: none;
+}
+.dropdown-item:hover {
+    background: rgba(255,255,255,0.25);
+}
+
+/* =====================================================
+   PANELS
+===================================================== */
+.panel {
+    display: none;
+    padding: 20px;
+    min-height: 400px;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Default map panel — visible when no target active */
+.panel-default {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    padding: 15px;
+}
+
+/* Show targeted panel */
+.panel:target {
+    display: block;
+}
+
+/* Hide default map when any panel is targeted */
+.panel:target ~ .panel-default {
+    display: none;
+}
+
+.panel h2 {
+    color: #333;
+    margin-bottom: 18px;
+    font-size: 1.75rem;
+}
+.panel p {
+    line-height: 1.8;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.canada-map {
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+/* =====================================================
+   PROVINCES LIST
+===================================================== */
+.provinces-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 10px;
+}
+
+.province-item {
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    background: linear-gradient(90deg, #E8D5E8 0%, #F5F5F5 100%);
+    border-left: 4px solid #7A357A;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+.province-item:hover {
+    background: linear-gradient(90deg, #9B4A9B 0%, #7A357A 100%);
+    color: white;
+    transform: translateX(5px);
+}
+
+.flag {
+    display: inline-block;
+    width: 26px;
+    height: 17px;
+    margin-right: 10px;
+    border: 1px solid rgba(0,0,0,0.15);
+    flex-shrink: 0;
+}
+
+.flag-ab {
+    background: linear-gradient(to bottom,
+        #003DA5 0%, #003DA5 50%,
+        #FFD700 50%, #FFD700 100%
+    );
+}
+.flag-bc {
+    background: white;
+    position: relative;
+}
+.flag-bc::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom,
+        white 0%, white 30%,
+        #003DA5 30%, #003DA5 40%,
+        white 40%, white 60%,
+        #003DA5 60%, #003DA5 70%,
+        white 70%, white 100%
+    );
+}
+
+/* Area text — italic, appears inline on hover */
+.province-info {
+    display: none;
+    font-style: italic;
+    color: rgba(255,255,255,0.92);
+    font-size: 0.9rem;
+    margin-left: 8px;
+}
+.province-item:hover .province-info {
+    display: inline;
+}
+
+/* =====================================================
+   RIGHT SIDEBAR — IT Jobs
+===================================================== */
+.right-sidebar {
+    background: linear-gradient(160deg, #9B4A9B 0%, #7A357A 100%);
+    border-radius: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0 12px 25px 12px;
+    align-items: start;
+}
+
+.jobs-title {
+    background: none;
+    color: white;
+    padding: 18px 10px 12px;
+    border-radius: 0;
+    font-size: 1.05rem;
+    font-weight: bold;
+    text-align: center;
+    font-style: italic;
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.job-cell {
+    padding: 6px 6px 15px 6px;
+}
+
+.job-card {
+    color: white;
+    padding: 26px 10px 14px;
+    border-radius: 5px;
+    position: relative;
+    background: rgba(138,58,138,0.4);
+    border: 1.5px solid rgba(80,30,80,0.5);
+}
+
+.job-card-full {
+    /* no change needed */
+}
+
+.job-badge {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    right: 5px;
+    padding: 2px 6px;
+    font-size: 0.55rem;
+    font-weight: bold;
+    border-radius: 6px;
+    text-transform: uppercase;
+    text-align: center;
+}
+.job-badge.most-popular {
+    background: linear-gradient(90deg, #D32F2F 0%, #B71C1C 100%);
+    right: auto;
+    padding: 2px 6px;
+}
+.job-badge.new {
+    background: linear-gradient(90deg, #76C442 0%, #4CAF50 100%);
+}
+
+.job-title {
+    font-size: 0.88rem;
+    font-weight: bold;
+    text-align: center;
+    margin: 0;
+}
+.job-description {
+    font-size: 0.78rem;
+    line-height: 1.5;
+    margin: 8px 0 5px 0;
+    text-align: center;
+    color: white;
+}
+.job-salary {
+    font-size: 0.88rem;
+    font-weight: bold;
+    text-align: center;
+    margin: 0;
+    color: white;
+}
+.job-salary em {
+    font-style: italic;
+    font-weight: normal;
+}
+
+/* =====================================================
+   HOLIDAY TABLE
+===================================================== */
+.holiday-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    font-size: 0.92rem;
+}
+.holiday-table th {
+    background: linear-gradient(135deg, #9B4A9B 0%, #7A357A 100%);
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: bold;
+}
+.holiday-table td {
+    padding: 9px 14px;
+    border-bottom: 1px solid #e0d0e0;
+    color: #333;
+}
+.holiday-table tr:nth-child(even) td {
+    background: #f7f0f7;
+}
+.holiday-table tr:hover td {
+    background: #ecdaec;
+}
+.holiday-note {
+    font-size: 0.8rem;
+    font-style: italic;
+    color: #7A357A;
+}
+.holiday-footnote {
+    font-size: 0.82rem;
+    color: #666;
+    font-style: italic;
+    margin-top: 10px;
+}
+
+/* =====================================================
+   PARKS LIST
+===================================================== */
+.park-section-title {
+    color: #7A357A;
+    font-size: 1.1rem;
+    margin: 18px 0 10px;
+    border-bottom: 2px solid #9B4A9B;
+    padding-bottom: 5px;
+}
+.parks-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 10px;
+}
+.park-item {
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    background: linear-gradient(90deg, #f0e4f0 0%, #fafafa 100%);
+    border-left: 4px solid #9B4A9B;
+    border-radius: 4px;
+    transition: all 0.25s ease;
+}
+.park-item:hover {
+    background: linear-gradient(90deg, #9B4A9B 0%, #7A357A 100%);
+    color: white;
+    transform: translateX(5px);
+}
+.park-name {
+    display: block;
+    font-weight: bold;
+    font-size: 0.95rem;
+    margin-bottom: 3px;
+}
+.park-detail {
+    display: block;
+    font-size: 0.83rem;
+    line-height: 1.5;
+    color: #555;
+}
+.park-item:hover .park-detail {
+    color: rgba(255,255,255,0.88);
+}
+
+
+.footer {
+    background: linear-gradient(135deg, #8B3A8B 0%, #6A2C6A 100%);
+    color: white;
+    padding: 15px 30px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+}
+.footer p { margin: 0; font-size: 0.9rem; }
+.footer-right { text-align: right; }
+
+/* =====================================================
+   RESPONSIVE — tablet ≤ 1200px
+===================================================== */
+@media (max-width: 1200px) {
+    .main-container {
+        grid-template-columns: 280px 1fr 280px;
+        gap: 10px;
+        padding: 10px;
+    }
+    .header h1 { font-size: 2.1rem; }
+}
+
+/* =====================================================
+   RESPONSIVE — mobile ≤ 768px
+===================================================== */
+@media (max-width: 768px) {
+    body { padding-bottom: 55px; }
+    .header h1 { font-size: 1.8rem; }
+
+    .main-container {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 10px;
+    }
+
+    .left-sidebar   { order: 1; }
+    .center-content { order: 2; }
+    .right-sidebar  { order: 3; }
+
+    .job-cell { width: 100%; }
+
+    .right-sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .tab-buttons {
+        flex-direction: column;
+        gap: 8px;
+        padding: 10px;
+    }
+
+    /* Keep skew on mobile */
+    .tab-btn { width: 100%; }
+
+    /* Dropdown static on mobile */
+    .dropdown-menu {
+        position: static;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        pointer-events: auto !important;
+        box-shadow: none;
+        border-radius: 0 0 12px 12px;
+        display: none;
+    }
+    .tab-wrapper:hover .dropdown-menu {
+        display: block;
+    }
+
+    .footer { padding: 12px 15px; }
+}
+
+/* =====================================================
+   RESPONSIVE — small phone ≤ 480px
+===================================================== */
+@media (max-width: 480px) {
+    .header h1  { font-size: 1.5rem; }
+    .fact-box   { padding: 12px 14px; font-size: 0.85rem; }
+    .tab-btn    { font-size: 0.82rem; padding: 10px 12px; }
+    .panel      { padding: 14px; }
+    .panel h2   { font-size: 1.4rem; }
+    .footer p   { font-size: 0.8rem; }
+}

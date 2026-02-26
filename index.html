@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Canada</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <h1>About Canada</h1>
+    </header>
+
+    <div class="main-container">
+
+        <aside class="left-sidebar">
+            <div class="fact-box">Canada is actually HUGE</div>
+            <div class="fact-box">71% of the world's maple syrup comes from Canada</div>
+            <div class="fact-box">The Canada-US border is the longest international border between two countries in the world</div>
+            <div class="fact-box">The country spans six different time zones</div>
+            <div class="fact-box">The country has more lakes than the rest of the world combined</div>
+        </aside>
+
+        <main class="center-content">
+            <div class="tab-container">
+
+                <!-- PANELS BEFORE TAB-BUTTONS so :target ~ .tab-buttons CSS works -->
+
+                <div class="panel" id="Home">
+                    <h2>Get to know Canada</h2>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla a metus eget magna varius tincidunt malesuada pellentesque augue. Proin sit amet augue sed mauris rutrum imperdiet. Pellentesque hendrerit, lectus ac malesuada rutrum, nibh metus malesuada mauris, sed rutrum purus tellus pharetra vitae. Vestibulum bibendum, netus eu semper tempus, ex elit sollicitudin nisi, eget maximus massa justo eget mauris. Vivamus pharetra nisi ac auctor dictum. Vestibulum interdum tempor lacus quis pellentesque. Interdum et malesuada fames ac ante ipsum primis in faucibus. Phasellus et lacus massa. Ut a odio libero. Ut id est laoreet, euismod nulla in, tincidunt turpis. Donec eu massa quam.</p>
+                </div>
+
+                <div class="panel" id="Provinces">
+                    <h2>Learn more about Canada's provinces and territories</h2>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla a metus eget magna varius tincidunt malesuada pellentesque augue. Proin sit amet augue sed mauris rutrum imperdiet. Pellentesque hendrerit, lectus ac malesuada rutrum, nibh metus malesuada mauris, sed rutrum purus tellus pharetra justo. Vestibulum bibendum, netus eu semper tempus, ex elit sollicitudin nisi, eget maximus massa justo eget mauris. Vivamus pharetra nisi ac auctor dictum. Vestibulum interdum tempor lacus quis pellentesque. Interdum et malesuada fames ac ante ipsum primis in faucibus. Phasellus et lacus massa. Ut a odio libero. Ut id est laoreet, euismod nulla in, tincidunt turpis. Donec eu massa quam.</p>
+                    <ul class="provinces-list">
+                        <li class="province-item">
+                            <span class="flag flag-ab"></span>
+                            <span class="province-name">Alberta</span>
+                            <span class="province-info">661,848 sq km</span>
+                        </li>
+                        <li class="province-item">
+                            <span class="flag flag-bc"></span>
+                            <span class="province-name">British Columbia</span>
+                            <span class="province-info">944,735 sq km</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="panel" id="myAlberta">
+                    <h2>Learn about Alberta</h2>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla a metus eget magna varius tincidunt malesuada pellentesque augue. Proin sit amet augue sed mauris rutrum imperdiet. Pellentesque hendrerit, lectus ac malesuada rutrum, nibh metus malesuada mauris, sed rutrum purus tellus pharetra justo. Vestibulum bibendum, netus eu semper tempus, ex elit sollicitudin nisi, eget maximus massa justo eget mauris. Vivamus pharetra nisi ac auctor dictum. Vestibulum interdum tempor lacus quis pellentesque. Interdum et malesuada fames ac ante ipsum primis in faucibus. Phasellus et lacus massa. Ut a odio libero. Ut id est laoreet, euismod nulla in, tincidunt turpis. Donec eu massa quam.</p>
+                </div>
+
+                <div class="panel" id="holidays">
+                    <h2>Alberta Public Holidays</h2>
+                    <p>Alberta observes all federally mandated public holidays in Canada, as well as several province-specific statutory holidays. On these days, most government offices, schools, and many businesses are closed. Employees who work on statutory holidays are generally entitled to premium pay or a day off in lieu.</p>
+                    <table class="holiday-table">
+                        <thead>
+                            <tr><th>Holiday</th><th>Date (2026)</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>New Year's Day</td><td>January 1</td></tr>
+                            <tr><td>Family Day <span class="holiday-note">(Alberta)</span></td><td>February 16</td></tr>
+                            <tr><td>Good Friday</td><td>April 3</td></tr>
+                            <tr><td>Easter Monday</td><td>April 6</td></tr>
+                            <tr><td>Victoria Day</td><td>May 18</td></tr>
+                            <tr><td>Canada Day</td><td>July 1</td></tr>
+                            <tr><td>Heritage Day <span class="holiday-note">(Alberta)</span></td><td>August 3</td></tr>
+                            <tr><td>Labour Day</td><td>September 7</td></tr>
+                            <tr><td>National Day for Truth and Reconciliation</td><td>September 30</td></tr>
+                            <tr><td>Thanksgiving Day</td><td>October 12</td></tr>
+                            <tr><td>Remembrance Day</td><td>November 11</td></tr>
+                            <tr><td>Christmas Day</td><td>December 25</td></tr>
+                            <tr><td>Boxing Day</td><td>December 26</td></tr>
+                        </tbody>
+                    </table>
+                    <p class="holiday-footnote">* Family Day and Heritage Day are unique to Alberta. Heritage Day is not a statutory holiday for all employers — check with your employer for details.</p>
+                </div>
+
+                <div class="panel" id="parks">
+                    <h2>National &amp; Provincial Parks in Alberta</h2>
+                    <p>Alberta is home to some of the most spectacular wilderness in North America. From the iconic Rocky Mountain peaks to vast boreal forests and prairies, the province's parks protect an extraordinary range of ecosystems and offer world-class outdoor recreation.</p>
+
+                    <h3 class="park-section-title">National Parks</h3>
+                    <ul class="parks-list">
+                        <li class="park-item">
+                            <span class="park-name">Banff National Park</span>
+                            <span class="park-detail">Canada's first national park (1885). Famous for turquoise lakes, glaciers, and the town of Banff. Area: 6,641 km².</span>
+                        </li>
+                        <li class="park-item">
+                            <span class="park-name">Jasper National Park</span>
+                            <span class="park-detail">The largest national park in the Canadian Rockies. Features the Columbia Icefield and dark-sky preserve. Area: 10,878 km².</span>
+                        </li>
+                        <li class="park-item">
+                            <span class="park-name">Waterton Lakes National Park</span>
+                            <span class="park-detail">Part of the UNESCO Waterton-Glacier International Peace Park. Known for dramatic wind and wildflowers. Area: 505 km².</span>
+                        </li>
+                        <li class="park-item">
+                            <span class="park-name">Elk Island National Park</span>
+                            <span class="park-detail">A fenced sanctuary east of Edmonton protecting bison, elk, and over 250 bird species. Area: 194 km².</span>
+                        </li>
+                        <li class="park-item">
+                            <span class="park-name">Wood Buffalo National Park</span>
+                            <span class="park-detail">A UNESCO World Heritage Site and the largest national park in Canada. Home to the world's largest free-roaming bison herd. Area: 44,807 km².</span>
+                        </li>
+                    </ul>
+
+                    <h3 class="park-section-title">Notable Provincial Parks</h3>
+                    <ul class="parks-list">
+                        <li class="park-item">
+                            <span class="park-name">Kananaskis Country</span>
+                            <span class="park-detail">A multi-use recreation area southwest of Calgary with skiing, hiking, and camping in the Rocky Mountain foothills.</span>
+                        </li>
+                        <li class="park-item">
+                            <span class="park-name">Writing-on-Stone Provincial Park</span>
+                            <span class="park-detail">A UNESCO World Heritage Site featuring the largest concentration of Indigenous rock art on the North American plains.</span>
+                        </li>
+                        <li class="park-item">
+                            <span class="park-name">Dinosaur Provincial Park</span>
+                            <span class="park-detail">Another UNESCO World Heritage Site, this park in the Badlands has yielded more than 40 dinosaur species and 500 specimens.</span>
+                        </li>
+                        <li class="park-item">
+                            <span class="park-name">Bow Valley Provincial Park</span>
+                            <span class="park-detail">Located along the Bow River corridor, this park is a gateway to the Rockies with excellent wildlife viewing opportunities.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Default panel: Canada map, shown when no panel is targeted -->
+                <div class="panel panel-default">
+                    <img src="pexels-anna-nekrashevich-7144745.jpg" alt="Canada Map" class="canada-map">
+                </div>
+
+                <!-- TAB BAR — last in DOM, floated to top visually with order:-1 -->
+                <div class="tab-buttons">
+
+                    <a href="#Home" class="tab-btn">
+                        <span class="btn-label">Home</span>
+                    </a>
+
+                    <a href="#Provinces" class="tab-btn">
+                        <span class="btn-label">Provinces and territories</span>
+                    </a>
+
+                    <!--
+                        "My Alberta" wrapper: NOT the tab-btn itself.
+                        The wrapper handles hover for dropdown.
+                        The inner .tab-btn-inner is what gets skewed.
+                    -->
+                    <div class="tab-wrapper has-dropdown">
+                        <a href="#myAlberta" class="tab-btn tab-btn-inner">
+                            <span class="btn-label">My Alberta</span>
+                        </a>
+                        <div class="dropdown-menu">
+                            <a href="#holidays" class="dropdown-item">Public holidays</a>
+                            <a href="#parks" class="dropdown-item">Provincial parks</a>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </main>
+
+        <aside class="right-sidebar">
+            <h3 class="jobs-title">IT jobs &amp; work opportunities</h3>
+
+            <div class="job-cell">
+                <div class="job-card">
+                    <div class="job-badge most-popular">MOST POPULAR</div>
+                    <h4 class="job-title">Cybersecurity Analyst</h4>
+                </div>
+                <p class="job-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla mattis risus magna, vitae facilisis molestie pellentesque augue.</p>
+                <p class="job-salary">$52.03 <em>an hour</em></p>
+            </div>
+
+            <div class="job-cell">
+                <div class="job-card">
+                    <div class="job-badge new">NEW</div>
+                    <h4 class="job-title">IT Technician</h4>
+                </div>
+                <p class="job-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                <p class="job-salary">$38.5 <em>an hour</em></p>
+            </div>
+
+            <div class="job-cell">
+                <div class="job-card">
+                    <div class="job-badge new">NEW</div>
+                    <h4 class="job-title">Senior Business IT analyst</h4>
+                </div>
+                <p class="job-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                <p class="job-salary">$120.0 <em>an hour</em></p>
+            </div>
+        </aside>
+
+    </div>
+
+    <footer class="footer">
+        <p>© 2026 | NWP™</p>
+        <p class="footer-right">All rights reserved</p>
+    </footer>
+</body>
+</html>
